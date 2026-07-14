@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>People Management</h2>
+
+<form class="d-flex my-3">
+    <input class="form-control me-2" name="q" value="{{ q }}" placeholder="Search by name, username, or numeric ID">
+    <button class="btn btn-outline-primary">Search</button>
+</form>
+
+<div class="table-responsive">
+<table class="table table-bordered bg-white align-middle">
+    <tr><th>ID</th><th>Name</th><th>Username</th><th>Role</th><th>Contact</th><th>Status</th><th>Actions</th></tr>
+    {% for p in people %}
+    <tr>
+        <td>{{ p.user_id }}</td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.username }}</td>
+        <td>{{ p.user_role }}</td>
+        <td>{{ p.contact }}</td>
+        <td>{{ p.user_status }}</td>
+        <td>
+            {% for st in ['active', 'pending', 'blacklisted'] %}
+            <form method="post" action="{{ url_for('change_user_status', user_id=p.user_id, new_status=st) }}" class="d-inline">
+                <button class="btn btn-sm btn-outline-secondary">{{ st }}</button>
+            </form>
+            {% endfor %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+{% endblock %}

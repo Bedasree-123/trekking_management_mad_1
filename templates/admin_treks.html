@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <h2>Trek Catalog</h2>
+    <a class="btn btn-primary" href="{{ url_for('create_trek') }}">Add New Trek</a>
+</div>
+
+<form class="d-flex my-3">
+    <input class="form-control me-2" name="q" value="{{ q }}" placeholder="Search trek name or location">
+    <button class="btn btn-outline-primary">Search</button>
+</form>
+
+<div class="table-responsive">
+<table class="table table-bordered bg-white align-middle">
+    <tr>
+        <th>ID</th><th>Name</th><th>Location</th><th>Difficulty</th><th>Slots</th><th>Status</th><th>Staff</th><th>Start date</th><th>End date</th><th>Actions</th>
+    </tr>
+    {% for trek in treks %}
+    <tr>
+        <td>{{ trek.trek_id }}</td>
+        <td>{{ trek.name }}</td>
+        <td>{{ trek.location }}</td>
+        <td>{{ trek.difficulty }}</td>
+        <td>{{ trek.available_slots }}</td>
+        <td>{{ trek.trek_status }}</td>
+        <td>{{ trek.staff.name if trek.staff else 'Not assigned' }}</td>
+        <td>{{ trek.start_date }}</td>
+        <td>{{ trek.end_date }}</td>
+        <td>
+            <a class="btn btn-sm btn-outline-info" href="{{ url_for('admin_trek_detail', trek_id=trek.trek_id) }}">View Details</a>
+            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('edit_trek', trek_id=trek.trek_id) }}">Edit</a>
+            <form method="post" action="{{ url_for('delete_trek', trek_id=trek.trek_id) }}" class="d-inline">
+                <button class="btn btn-sm btn-outline-danger">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+{% endblock %}

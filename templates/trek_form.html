@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ 'Edit Trek' if trek else 'Create Trek' }}</h2>
+<p class="small-muted">Fill the trek details first, then assign staff if available.</p>
+
+<form method="post" class="card p-4 stagger-rise">
+    <div class="row">
+        <div class="col-md-6">
+            <label class="form-label">Trek Name</label>
+            <input class="form-control" name="name" value="{{ trek.name if trek else '' }}" required>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Location</label>
+            <input class="form-control" name="location" value="{{ trek.location if trek else '' }}" required>
+        </div>
+    </div>
+
+    <div class="row mt-2">
+        <div class="col-md-4">
+            <label class="form-label">Difficulty</label>
+            <select class="form-select" name="difficulty">
+                {% for d in ['Easy', 'Moderate', 'Hard'] %}
+                <option value="{{ d }}" {% if trek and trek.difficulty == d %}selected{% endif %}>{{ d }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Duration Days</label>
+            <input class="form-control" type="number" name="duration_days" value="{{ trek.duration_days if trek else 1 }}" min="1" required>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Available Slots</label>
+            <input class="form-control" type="number" name="available_slots" value="{{ trek.available_slots if trek else 10 }}" min="0" required>
+        </div>
+    </div>
+
+    <div class="row mt-2">
+        <div class="col-md-4">
+            <label class="form-label">Status</label>
+            <select class="form-select" name="status">
+                {% for s in ['Pending', 'Approved', 'Open', 'Closed', 'Completed'] %}
+                <option value="{{ s }}" {% if trek and trek.trek_status == s %}selected{% endif %}>{{ s }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Start Date</label>
+            <input class="form-control" type="date" name="start_date" value="{{ trek.start_date if trek else '' }}">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">End Date</label>
+            <input class="form-control" type="date" name="end_date" value="{{ trek.end_date if trek else '' }}">
+        </div>
+    </div>
+
+    <label class="form-label mt-2">Assigned Staff</label>
+    <select class="form-select" name="assigned_staff_id">
+        <option value="">Not assigned</option>
+        {% for staff in staff_list %}
+        <option value="{{ staff.user_id }}" {% if trek and trek.assigned_staff_id == staff.user_id %}selected{% endif %}>
+            {{ staff.name }} (#{{ staff.user_id }})
+        </option>
+        {% endfor %}
+    </select>
+
+    <label class="form-label mt-2">Notes</label>
+    <textarea class="form-control" name="notes">{{ trek.notes if trek else '' }}</textarea>
+
+    <button class="btn btn-primary mt-3">Save</button>
+</form>
+{% endblock %}

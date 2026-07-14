@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Profile Settings</h2>
+<form method="post" class="card p-4 stagger-rise">
+    <label class="form-label">Name</label>
+    <input class="form-control" name="name" value="{{ user.name }}" required>
+    <label class="form-label mt-2">Contact</label>
+    <input class="form-control" name="contact" value="{{ user.contact or '' }}">
+    <button class="btn btn-primary mt-3">Update</button>
+</form>
+{% endblock %}

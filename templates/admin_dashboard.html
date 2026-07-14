@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin Control Panel</h2>
+
+<div class="row g-3">
+    {% for label, value in stats.items() %}
+    <div class="col-md-3 stagger-rise">
+        <div class="card p-3 text-center h-100">
+            <h3>{{ value }}</h3>
+            <p class="mb-0 text-capitalize">{{ label }}</p>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="mt-4 d-flex gap-2 flex-wrap">
+    <a class="btn btn-primary" href="{{ url_for('admin_treks') }}">Trek Setup</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('admin_people') }}">People & Access</a>
+    <a class="btn btn-outline-secondary" href="{{ url_for('admin_bookings') }}">Booking Ledger</a>
+</div>
+{% endblock %}

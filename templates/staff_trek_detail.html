@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ trek.name }}</h2>
+<p class="small-muted">Update slot count and live trek status from this page.</p>
+
+<form method="post" class="card p-3 mb-4 stagger-rise">
+    <div class="row">
+        <div class="col-md-4">
+            <label class="form-label">Available Slots</label>
+            <input class="form-control" type="number" name="available_slots" value="{{ trek.available_slots }}" min="0">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Status</label>
+            <select class="form-select" name="status">
+                {% for s in ['Open', 'Closed', 'Completed'] %}
+                <option value="{{ s }}" {% if trek.trek_status == s %}selected{% endif %}>{{ s }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+    <button class="btn btn-primary mt-3">Update</button>
+</form>
+
+<h4>Participant List</h4>
+<div class="table-responsive">
+<table class="table table-bordered bg-white align-middle">
+    <tr><th>User</th><th>Contact</th><th>Status</th><th>Action</th></tr>
+    {% for b in bookings %}
+    <tr>
+        <td>{{ b.user.name }}</td>
+        <td>{{ b.user.contact }}</td>
+        <td>{{ b.booking_status }}</td>
+        <td>
+            {% for st in ['Booked', 'Cancelled', 'Completed'] %}
+            <form method="post" action="{{ url_for('staff_booking_status', booking_id=b.booking_id, new_status=st) }}" class="d-inline">
+                <button class="btn btn-sm btn-outline-secondary">{{ st }}</button>
+            </form>
+            {% endfor %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+{% endblock %}

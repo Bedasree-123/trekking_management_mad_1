@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+    <h1 class="display-6 fw-bold stagger-rise">Trek Desk for Admin, Staff, and Trekkers</h1>
+    <p class="lead stagger-rise">A small Flask app for planning treks, assigning staff, and keeping bookings in one place.</p>
+    <p class="stagger-rise">Use the admin panel for setup, the staff panel for trek updates, and the user panel for search and booking history.</p>
+    <div class="d-flex flex-wrap gap-2 stagger-rise">
+        <a href="{{ url_for('login') }}" class="btn btn-primary">Sign In</a>
+        <a href="{{ url_for('register') }}" class="btn btn-outline-primary">Create Account</a>
+    </div>
+</div>
+{% endblock %}

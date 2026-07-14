@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ heading }}</h2>
+<p class="small-muted">Latest updates are shown first.</p>
+
+<div class="table-responsive">
+<table class="table table-bordered bg-white align-middle">
+    <tr><th>ID</th><th>User</th><th>Trek</th><th>Date</th><th>Status</th></tr>
+    {% for b in bookings %}
+    <tr>
+        <td>{{ b.booking_id }}</td>
+        <td>{{ b.user.name }}</td>
+        <td>{{ b.trek.name }}</td>
+        <td>{{ b.booking_date }}</td>
+        <td>{{ b.booking_status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+{% endblock %}

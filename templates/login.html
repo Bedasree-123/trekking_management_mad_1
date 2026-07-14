@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card p-4 stagger-rise">
+            <h3>Sign In</h3>
+            <form method="post">
+                <label class="form-label mt-2">Username</label>
+                <input class="form-control" name="username" required>
+                <label class="form-label mt-2">Password</label>
+                <input class="form-control" type="password" name="password" required>
+                <button class="btn btn-primary mt-3 w-100">Continue</button>
+            </form>
+            <p class="small-muted mt-3">Quick test account: admin / admin123</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

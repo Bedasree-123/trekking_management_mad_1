@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Staff Workboard</h2>
+<p>These are the treks currently assigned to you.</p>
+
+<div class="row g-3">
+{% for trek in treks %}
+    <div class="col-md-4 stagger-rise">
+        <div class="card p-3 h-100">
+            <h5>{{ trek.name }}</h5>
+            <p>{{ trek.location }} | {{ trek.difficulty }}</p>
+            <p>Bookings: {{ trek.bookings|selectattr('booking_status', 'equalto', 'Booked')|list|length }}</p>
+            <a class="btn btn-outline-primary" href="{{ url_for('staff_manage_trek', trek_id=trek.trek_id) }}">Manage</a>
+        </div>
+    </div>
+{% else %}
+    <p>No assigned treks right now. Check again after admin assignment.</p>
+{% endfor %}
+</div>
+{% endblock %}
