@@ -31,6 +31,7 @@
             <h5>{{ trek.name }}</h5>
             <p>{{ trek.location }} | {{ trek.difficulty }} | {{ trek.duration_days }} days</p>
             <p>Slots: {{ trek.available_slots }} | Status: {{ trek.trek_status }}</p>
+            <a class="btn btn-outline-info mb-2" href="{{ url_for('user_trek_detail', trek_id=trek.trek_id) }}">Details</a>
             <form method="post" action="{{ url_for('book_trek', trek_id=trek.trek_id) }}">
                 <button class="btn btn-success">Book</button>
             </form>

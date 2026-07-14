@@ -1,5 +1,6 @@
 from datetime import date
 from functools import wraps
+import secrets
 
 from flask import Flask, render_template, request, redirect, url_for, session, flash, jsonify
 from flask_sqlalchemy import SQLAlchemy
@@ -10,6 +11,7 @@ app = Flask(__name__)
 app.config["SECRET_KEY"] = "1234"
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///trekking.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+app.config["SESSION_BOOT_ID"] = secrets.token_hex(16)
 
 db = SQLAlchemy(app)
 
@@ -74,6 +76,12 @@ def inject_user():
     return {"current_user": current_user()}
 
 
+@app.before_request
+def reset_stale_session():
+    if session.get("session_boot_id") != app.config["SESSION_BOOT_ID"]:
+        session.clear()
+
+
 def login_required(role=None):
     def inner(fn):
         @wraps(fn)
@@ -125,7 +133,13 @@ def seed_data():
 
 @app.route("/")
 def index():
-    return render_template("index.html")
+    if current_user():
+        if current_user().user_role == "admin":
+            return redirect(url_for("admin_dashboard"))
+        if current_user().user_role == "staff":
+            return redirect(url_for("staff_dashboard"))
+        return redirect(url_for("user_dashboard"))
+    return redirect(url_for("login"))
 
 
 @app.route("/register", methods=["GET", "POST"])
@@ -165,6 +179,7 @@ def register():
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
+        session.pop("user_id", None)
         username = request.form["username"].strip()
         password = request.form["password"]
 
@@ -182,6 +197,7 @@ def login():
             return redirect(url_for("login"))
 
         session["user_id"] = found_user.user_id
+        session["session_boot_id"] = app.config["SESSION_BOOT_ID"]
         flash("Signed in successfully.", "success")
 
         if found_user.user_role == "admin":
@@ -418,6 +434,13 @@ def user_dashboard():
     my_bookings = Booking.query.filter_by(user_id=current_user().user_id).order_by(Booking.booking_id.desc()).all()
     return render_template("user_dashboard.html", treks=open_trek_query.all(), bookings=my_bookings,
                            difficulty=picked_difficulty, location=picked_location)
+
+
+@app.route("/user/trek/<int:trek_id>")
+@login_required("user")
+def user_trek_detail(trek_id):
+    trek = Trek.query.get_or_404(trek_id)
+    return render_template("user_trek_detail.html", trek=trek)
 
 
 @app.route("/user/book/<int:trek_id>", methods=["POST"])

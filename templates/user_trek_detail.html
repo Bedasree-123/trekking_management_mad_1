@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div>
+        <h2>{{ trek.name }}</h2>
+        <p class="small-muted mb-0">Review the trek details before booking.</p>
+    </div>
+    <a class="btn btn-outline-primary" href="{{ url_for('user_dashboard') }}">Back to Treks</a>
+</div>
+
+<div class="card p-3 my-4 stagger-rise">
+    <div class="row g-3">
+        <div class="col-md-4"><strong>Location:</strong> {{ trek.location }}</div>
+        <div class="col-md-4"><strong>Difficulty:</strong> {{ trek.difficulty }}</div>
+        <div class="col-md-4"><strong>Duration:</strong> {{ trek.duration_days }} days</div>
+        <div class="col-md-4"><strong>Start Date:</strong> {{ trek.start_date or 'Not set' }}</div>
+        <div class="col-md-4"><strong>End Date:</strong> {{ trek.end_date or 'Not set' }}</div>
+        <div class="col-md-4"><strong>Available Slots:</strong> {{ trek.available_slots }}</div>
+        <div class="col-md-4"><strong>Status:</strong> {{ trek.trek_status }}</div>
+        <div class="col-md-4"><strong>Staff:</strong> {{ trek.staff.name if trek.staff else 'Not assigned' }}</div>
+        <div class="col-12"><strong>Notes:</strong> {{ trek.notes or 'No notes available.' }}</div>
+    </div>
+</div>
+
+<form method="post" action="{{ url_for('book_trek', trek_id=trek.trek_id) }}">
+    <button class="btn btn-success">Book This Trek</button>
+</form>
+{% endblock %}
